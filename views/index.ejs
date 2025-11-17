@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+</head>
+<body>
+  <div class="container d-flex justify-content-center mt-3 mb-5">
+    <div class="w-50 w-md-75 w-sm-100 mt-4 p-4 bg-white rounded shadow">
+      <h1>Create Student</h1>
+      <% if (typeof success !== 'undefined' && success) { %>
+        <div class="alert alert-success text-center"><%= success %></div>
+      <% } %>
+      <% if (typeof error !== 'undefined' && error && null) { %>
+        <div class="alert alert-danger text-center"><%= error %></div>
+      <% } %>
+    <form method="post" action="/save">
+      <label for="rollno" class="form-label">Roll No:</label>
+      <input type="text" class="form-control" name="rollno" id="rollno" required>
+      <label for="name" class="form-label">Name:</label>
+      <input type="text" class="form-control" name="name" id="name" required>
+      <label for="degree" class="form-label">Degree:</label>
+      <input type="text" class="form-control" name="degree" id="degree" required>
+      <label for="college" class="form-label">College:</label>
+      <input type="text" class="form-control" name="college" id="college" required>
+      <button type="submit" class="btn btn-primary w-100 mt-3">Save</button>
+    </form>
+
+  </div>
+  </div>
+  <div class=" container mt-5">
+    <div class="row g-4">
+     <div class="col-md-4 mb-5">
+        <div class="p-3 bg-white rounded shadow mb-5">
+      <h3>Search Student</h3>
+      <form method="post" action="/search">
+      <input type="text" name="rollno" class="form-control mb-3" placeholder="Enter student rollno" required>
+      <button class="btn btn-success" type="submit" id="search">Search</button>
+      </form>
+       <% if (student) { %>
+    <div class="mt-3 p-3 bg-light rounded border mb-5">
+      <h5>Student Details</h5>
+      <p><strong>Roll No:</strong> <%= student.rollno %></p>
+      <p><strong>Name:</strong> <%= student.name %></p>
+      <p><strong>Degree:</strong> <%= student.degree %></p>
+      <p><strong>College:</strong> <%= student.college %></p>
+    </div>
+ <% } else if (error && error.includes("found")) { %>
+    <p class="text-danger mt-3"><%= error %></p>
+<% } %>
+    </div>
+     </div>
+    <div class="col-md-4 mb-5">
+        <div class="p-3 bg-white rounded shadow">
+      <h3>Remove Student</h3>
+      <form method="post" action="/remove">
+      <input type="text" name="rollno"  class="form-control mb-3" placeholder="Enter student rollno" required>
+      <button class="btn btn-danger" type="submit" id="remove">Remove</button>
+      </form>
+      <% if (removedStudent) { %>
+<div class="mt-3 p-3 bg-light rounded border mb-5">
+  <h5>Removed Student Details</h5>
+  <p><strong>Roll No:</strong> <%= removedStudent.rollno %></p>
+  <p><strong>Name:</strong> <%= removedStudent.name %></p>
+  <p><strong>Degree:</strong> <%= removedStudent.degree %></p>
+  <p><strong>College:</strong> <%= removedStudent.college %></p>
+</div>
+ <% } else if (error && error.includes("found")) { %>
+    <p class="text-danger mt-3"><%= error %></p>
+<% } %>
+
+    </div>
+    </div>
+    <div class="col-md-4 mb-5">
+        <div class="p-3 bg-white rounded shadow mb-5">
+    <h3>Update Student</h3>
+      <form method="post" action="/update">
+      <input type="text" name="rollno" class="form-control mb-2" placeholder="Enter student rollno" required>
+      <input type="text" name="name" class="form-control mb-2" placeholder="Name">
+      <input type="text" name="degree" class="form-control mb-2" placeholder="Degree">
+      <input type="text" name="college" class="form-control mb-2" placeholder="College">
+      <button class="btn btn-warning" type="submit" id="update">Update</button>
+      </form>
+        <% if (updatedStudent) { %>
+    <div class="mt-3 p-3 bg-light rounded border mb-5">
+      <h5>Student Details</h5>
+      <p><strong>Roll No:</strong> <%= updatedStudent.rollno %></p>
+      <p><strong>Name:</strong> <%= updatedStudent.name %></p>
+      <p><strong>Degree:</strong> <%= updatedStudent.degree %></p>
+      <p><strong>College:</strong> <%= updatedStudent.college %></p>
+    </div>
+ <% } else if (error && error.includes("found")) { %>
+    <p class="text-danger mt-3"><%= error %></p>
+<% } %>
+    </div>
+    </div>
+    </div>
+  </div>
+</body>
+</html>
